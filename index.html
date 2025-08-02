@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Private Photos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 200px;
+      height: auto;
+      border: 2px solid #333;
+      border-radius: 5px;
+    }
+    #login {
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login">
+    <h2>Enter Password to View Photos</h2>
+    <input type="password" id="password" placeholder="Enter password" />
+    <button onclick="checkPassword()">Submit</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <div id="content" style="display:none;">
+    <h1>📸 My Phone Photos</h1>
+    <div class="gallery">
+      <img src="https://via.placeholder.com/200?text=Photo+1" alt="Photo 1" />
+      <img src="https://via.placeholder.com/200?text=Photo+2" alt="Photo 2" />
+      <img src="https://via.placeholder.com/200?text=Photo+3" alt="Photo 3" />
+      <img src="https://via.placeholder.com/200?text=Photo+4" alt="Photo 4" />
+    </div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const correctPassword = "1234";
+      const userPassword = document.getElementById("password").value;
+
+      if (userPassword === correctPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+      } else {
+        document.getElementById("error").textContent = "Wrong password!";
+      }
+    }
+  </script>
+</body>
+</html>
